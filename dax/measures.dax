@@ -1,0 +1,42 @@
+DAX MEASURES
+  
+  Appointment Count = DISTINCTCOUNT(appointments[appointment_id])
+  Attended Appointments = CALCULATE([Total Appointments], appointments[Status] = "attended")
+  Average Appointment Duration = AVERAGE(appointments[appointment_duration])
+  Average Waiting Time = AVERAGE(appointments[waiting_time])
+  Cancellation Rate = DIVIDE([Cancelled Appointments], [Total Appointments],0)
+  Cancelled Appointments = CALCULATE([Total Appointments], appointments[Status] = "cancelled")
+  No-Show Appointments = CALCULATE([Total Appointments], appointments[Status] = "did not attend")
+  No-Show Rate = DIVIDE([No-Show Appointments], [Attended Appointments] + [No-Show Appointments],0)
+  Total Appointments = DISTINCTCOUNT(appointments[appointment_id])
+
+NEW COLUMN MEASURES
+
+  Waiting Group = SWITCH(
+    TRUE(),
+    ISBLANK(appointments[waiting_time]), "Not Recorded",
+    appointments[waiting_time] <= 5, "0-5 min",
+    appointments[waiting_time] <= 15, "6-15 min",
+    appointments[waiting_time] <= 30, "16-30 min",
+    "30+ min")
+
+Waiting Group Sort = SWITCH(appointments[Waiting Group],
+"0-5 min", 1,
+"6-15 min", 2,
+"16-30 min", 3,
+"30+ min", 4,
+"Not Recorded", 5,
+6)
+
+
+Weekday = FORMAT(appointments[appointment_date],"dddd")
+Weekday Number = WEEKDAY(appointments[appointment_date],2)
+
+
+  Lead Time Group = SWITCH(
+    TRUE(),
+    appointments[scheduling_interval] <= 1, "0-1 Days",
+    appointments[scheduling_interval] <= 7, "2-7 Days",
+    appointments[scheduling_interval] <= 14, "8-14 Days",
+    appointments[scheduling_interval] <= 30, "15-30 Days",
+    "30+ Days")
