@@ -31,7 +31,8 @@ Tools & Technologies
 
 Dataset
 
-Source: "Medical Appointment Scheduling System – Kaggle" (https://www.kaggle.com/datasets/carogonzalezgaltier/medical-appointment-scheduling-system)
+Source: "Medical Appointment Scheduling System – Kaggle" 
+(https://www.kaggle.com/datasets/carogonzalezgaltier/medical-appointment-scheduling-system)
 
 The source dataset is synthetic and covers a simulated outpatient scheduling period from 2016–2025. This project focuses on the selected 2020–2025 period.
 
